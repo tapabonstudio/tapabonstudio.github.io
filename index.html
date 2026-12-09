@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tapabon – Dream · Develop · Play</title>
+<meta name="description" content="Tapabon is an indie game studio. Dream · Develop · Play.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #1b1638;
+    --bg-2: #241d4a;
+    --card: rgba(255,255,255,0.05);
+    --line: rgba(190,170,255,0.22);
+    --lilac: #e6e0f8;
+    --violet: #8f7cf0;
+    --deep: #3a2f6b;
+    --glow: #a99bff;
+    --text: #efeaff;
+    --muted: #b7aee0;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Nunito", system-ui, sans-serif;
+    color: var(--text);
+    background:
+      radial-gradient(900px 600px at 80% -10%, rgba(143,124,240,0.35), transparent 60%),
+      radial-gradient(700px 500px at -10% 40%, rgba(110,90,220,0.25), transparent 60%),
+      linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  /* Logo mark */
+  .mark { width: 36px; height: 36px; filter: drop-shadow(0 0 8px rgba(169,155,255,0.9)); }
+
+  /* Nav */
+  nav { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: "Quicksand", sans-serif; font-weight: 700; font-size: 1.5rem; letter-spacing: 0.5px; }
+  .links { display: flex; gap: 26px; }
+  .links a { text-decoration: none; color: var(--muted); font-weight: 600; transition: color .2s; }
+  .links a:hover { color: #fff; }
+
+  /* Hero */
+  .hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: center; padding: 40px 0 70px; }
+  .hero h1 {
+    font-family: "Quicksand", sans-serif; font-weight: 700;
+    font-size: clamp(3.2rem, 8vw, 5.6rem); line-height: 1; margin: 0;
+    color: var(--lilac);
+    text-shadow: 0 0 24px rgba(169,155,255,0.55);
+  }
+  .tagline { margin: 16px 0 22px; font-family: "Quicksand", sans-serif; font-weight: 700; letter-spacing: 6px; color: var(--violet); font-size: 1rem; }
+  .hero p.lead { color: var(--muted); font-size: 1.1rem; max-width: 480px; margin: 0 0 30px; }
+  .btn {
+    display: inline-block; text-decoration: none; font-weight: 700;
+    padding: 13px 26px; border-radius: 999px;
+    background: linear-gradient(135deg, #b4a8ff, #7d69e8);
+    color: #1b1638; box-shadow: 0 0 24px rgba(143,124,240,0.55);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 0 34px rgba(169,155,255,0.8); }
+  .btn.ghost { background: transparent; color: var(--lilac); border: 1px solid var(--line); box-shadow: none; margin-left: 10px; }
+
+  .mascot {
+    width: 100%; aspect-ratio: 420 / 350; border-radius: 28px;
+    background-image: url("assets/1796792781736_image.png");
+    background-size: 304.76% auto;
+    background-position: 6.98% 0%;
+    background-repeat: no-repeat;
+    -webkit-mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, #000 60%, transparent 100%);
+            mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, #000 60%, transparent 100%);
+    animation: float 6s ease-in-out infinite;
+  }
+  @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+  /* Sections */
+  section { padding: 60px 0; }
+  .label { font-family: "Quicksand", sans-serif; font-weight: 700; letter-spacing: 3px; font-size: .85rem; color: var(--violet); text-transform: uppercase; margin-bottom: 8px; }
+  h2 { font-family: "Quicksand", sans-serif; font-size: 2rem; margin: 0 0 24px; color: var(--lilac); }
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 28px; backdrop-filter: blur(6px); }
+
+  /* Games */
+  .game { display: grid; grid-template-columns: 220px 1fr; gap: 28px; align-items: center; }
+  .game-art {
+    aspect-ratio: 1; border-radius: 24px;
+    background: radial-gradient(circle at 50% 40%, #fff 0%, #d9d0ff 18%, #8f7cf0 45%, #3a2f6b 100%);
+    display: grid; place-items: center;
+    box-shadow: 0 0 40px rgba(143,124,240,0.45), inset 0 0 30px rgba(255,255,255,0.15);
+    font-family: "Quicksand", sans-serif; font-weight: 700; font-size: 2rem; color: #1b1638;
+  }
+  .game h3 { font-family: "Quicksand", sans-serif; font-size: 1.8rem; margin: 0 0 6px; color: #fff; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 18px; }
+  .chip { font-size: .85rem; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+  .game a.small { font-weight: 600; color: var(--glow); text-decoration: none; margin-right: 18px; }
+  .game a.small:hover { text-decoration: underline; }
+
+  /* About */
+  .about { display: grid; grid-template-columns: 1.3fr 1fr; gap: 24px; }
+  .traits { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+  .traits li { display: flex; align-items: center; gap: 12px; color: var(--lilac); font-weight: 600; }
+  .traits span { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: rgba(143,124,240,0.18); border: 1px solid var(--line); }
+  .palette { display: flex; gap: 10px; margin-top: 20px; }
+  .palette i { width: 28px; height: 28px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.25); }
+
+  /* Footer */
+  footer { border-top: 1px solid var(--line); padding: 30px 0 40px; color: var(--muted); font-size: .95rem; }
+  footer .row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px; align-items: center; }
+  footer a { color: var(--lilac); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+
+  @media (max-width: 820px) {
+    .hero, .about, .game { grid-template-columns: 1fr; }
+    .hero { text-align: center; padding-top: 10px; }
+    .hero p.lead { margin-left: auto; margin-right: auto; }
+    .mascot { order: -1; max-width: 460px; margin: 0 auto; }
+    .links { gap: 16px; font-size: .95rem; }
+    .game-art { max-width: 200px; }
+    .btn.ghost { margin-left: 0; margin-top: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="t-mark" viewBox="0 0 100 100">
+      <rect x="6" y="10" width="88" height="28" rx="14" fill="#f3efff"/>
+      <rect x="30" y="10" width="28" height="82" rx="14" fill="#f3efff"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="wrap">
+  <nav>
+    <a class="brand" href="#"><svg class="mark"><use href="#t-mark"/></svg>tapabon</a>
+    <div class="links">
+      <a href="#games">Games</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <h1>tapabon</h1>
+      <div class="tagline">DREAM · DEVELOP · PLAY</div>
+      <p class="lead">An indie game studio led by a little dreamer from a futuristic world, always exploring new possibilities in games.</p>
+      <a class="btn" href="#games">Our games</a>
+      <a class="btn ghost" href="mailto:tapabon.studio@gmail.com">Say hello</a>
+    </div>
+    <div class="mascot" role="img" aria-label="Tapabon mascot in a white hood holding a glowing orb, with a small flying robot companion"></div>
+  </header>
+</div>
+
+<section id="games">
+  <div class="wrap">
+    <div class="label">Games</div>
+    <h2>Play with us</h2>
+    <div class="panel game">
+      <div class="game-art">Skyroll</div>
+      <div>
+        <h3>Skyroll</h3>
+        <p style="color:var(--muted);margin:0">Our first game, made with Unity for Android.</p>
+        <div class="chips"><span class="chip">Android</span><span class="chip">Free to play</span><span class="chip">Ages 13+</span></div>
+        <a class="small" href="skyroll/privacy/">Privacy Policy</a>
+        <a class="small" href="mailto:tapabon.studio@gmail.com?subject=Skyroll%20support">Support</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="label">About</div>
+    <h2>Meet Tapabon</h2>
+    <div class="about">
+      <div class="panel">
+        <p style="margin-top:0">Tapabon is a mysterious yet friendly mascot of our game development studio. A little dreamer from a futuristic world, always exploring new possibilities in games, with a tiny robot friend never far behind.</p>
+        <p style="margin-bottom:0;color:var(--muted)">We make small, polished games that are easy to pick up and fun to come back to.</p>
+        <div class="palette" aria-label="Brand colors">
+          <i style="background:#e6e0f8"></i><i style="background:#8f7cf0"></i><i style="background:#2a2350"></i><i style="background:#7a68d6"></i>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="label" style="margin-bottom:14px">Personality</div>
+        <ul class="traits">
+          <li><span>✦</span>Mysterious</li>
+          <li><span>⌕</span>Curious</li>
+          <li><span>☺</span>Playful</li>
+          <li><span>✧</span>Creative</li>
+          <li><span>➚</span>Determined</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap row">
+    <a class="brand" href="#" style="font-size:1.15rem"><svg class="mark" style="width:26px;height:26px"><use href="#t-mark"/></svg>tapabon</a>
+    <div>Contact: <a href="mailto:tapabon.studio@gmail.com">tapabon.studio@gmail.com</a></div>
+    <div>© 2026 Tapabon · <a href="skyroll/privacy/">Skyroll Privacy Policy</a></div>
+  </div>
+</footer>
+
+</body>
+</html>
