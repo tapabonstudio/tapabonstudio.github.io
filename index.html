@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tapabon – Dream · Develop · Play</title>
 <meta name="description" content="Tapabon is an indie game studio. Dream · Develop · Play.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9IiMyYTIzNTAiLz48ZyBmaWxsPSIjZjNlZmZmIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg3LjUgNC42KSBzY2FsZSguMDQ5KSB0cmFuc2xhdGUoLTY4IDApIj48cGF0aCBkPSJNMjk1IDE1MEw5NDAgMTMwQzk4NSAxMzAgMTAxNyAxNjUgMTAxNyAyMTBDMTAxNyAyNzUgOTYwIDM1MCA4ODAgMzUxTDE2NSAzNzdDMTM1IDM3NyAxMjAgMzU1IDEyMCAzMjVDMTIwIDI4MyAyMDAgMTUyIDI5NSAxNTBaIi8+PHBhdGggZD0iTTU0MCA0NjBMNzM1IDQ1MkM3NTcgNDUyIDc2OCA0NzAgNzY4IDQ5N0M3NjggNTQ1IDczNSA1ODAgNjkwIDYwMkM2NTAgNjIwIDYxMiA2NDAgNjEwIDcwMEw2MDMgODcwQzYwMCA5MzUgNTQ1IDk5MCA0ODAgOTkwQzQyNSA5OTAgMzg4IDk0NSAzOTAgODg1TDQxMCA2MTBDNDEyIDUzMCA0NzAgNDYyIDU0MCA0NjBaIi8+PC9nPjwvc3ZnPg==">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
@@ -38,11 +39,13 @@
   .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
 
   /* Logo mark */
-  .mark { width: 36px; height: 36px; filter: drop-shadow(0 0 8px rgba(169,155,255,0.9)); }
+  .wordmark { position: relative; display: inline-flex; align-items: baseline; white-space: nowrap; }
+  .wordmark .t { height: 0.75em; width: 0.782em; margin-right: -0.13em; flex: none; fill: currentColor; filter: drop-shadow(0 0 0.14em rgba(169,155,255,0.75)); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
   /* Nav */
   nav { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; }
-  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: "Quicksand", sans-serif; font-weight: 700; font-size: 1.5rem; letter-spacing: 0.5px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: "Quicksand", sans-serif; font-weight: 700; font-size: 1.8rem; letter-spacing: 0.5px; }
   .links { display: flex; gap: 26px; }
   .links a { text-decoration: none; color: var(--muted); font-weight: 600; transition: color .2s; }
   .links a:hover { color: #fff; }
@@ -127,16 +130,16 @@
 
 <svg width="0" height="0" style="position:absolute">
   <defs>
-    <symbol id="t-mark" viewBox="0 0 100 100">
-      <rect x="6" y="10" width="88" height="28" rx="14" fill="#f3efff"/>
-      <rect x="30" y="10" width="28" height="82" rx="14" fill="#f3efff"/>
+    <symbol id="t-mark" viewBox="120 130 897 860">
+      <path d="M295 150L940 130C985 130 1017 165 1017 210C1017 275 960 350 880 351L165 377C135 377 120 355 120 325C120 283 200 152 295 150Z"/>
+      <path d="M540 460L735 452C757 452 768 470 768 497C768 545 735 580 690 602C650 620 612 640 610 700L603 870C600 935 545 990 480 990C425 990 388 945 390 885L410 610C412 530 470 462 540 460Z"/>
     </symbol>
   </defs>
 </svg>
 
 <div class="wrap">
   <nav>
-    <a class="brand" href="#"><svg class="mark"><use href="#t-mark"/></svg>Tapabon</a>
+    <a class="brand" href="#"><span class="wordmark"><svg class="t" aria-hidden="true"><use href="#t-mark"/></svg><span aria-hidden="true">apabon</span><span class="sr">Tapabon</span></span></a>
     <div class="links">
       <a href="#games">Games</a>
       <a href="#about">About</a>
@@ -146,7 +149,7 @@
 
   <header class="hero">
     <div>
-      <h1>Tapabon</h1>
+      <h1><span class="wordmark"><svg class="t" aria-hidden="true"><use href="#t-mark"/></svg><span aria-hidden="true">apabon</span><span class="sr">Tapabon</span></span></h1>
       <div class="tagline">DREAM · DEVELOP · PLAY</div>
       <p class="lead">An indie game studio led by a little dreamer from a futuristic world, always exploring new possibilities in games.</p>
       <a class="btn" href="#games">Our games</a>
@@ -201,7 +204,7 @@
 
 <footer id="contact">
   <div class="wrap row">
-    <a class="brand" href="#" style="font-size:1.15rem"><svg class="mark" style="width:26px;height:26px"><use href="#t-mark"/></svg>Tapabon</a>
+    <a class="brand" href="#" style="font-size:1.15rem"><span class="wordmark"><svg class="t" aria-hidden="true"><use href="#t-mark"/></svg><span aria-hidden="true">apabon</span><span class="sr">Tapabon</span></span></a>
     <div>Contact: <a href="mailto:tapabon.studio@gmail.com">tapabon.studio@gmail.com</a></div>
     <div>© 2026 Tapabon · <a href="skyroll/privacy/">Skyroll Privacy Policy</a></div>
   </div>
