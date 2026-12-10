@@ -8,7 +8,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9IiMyYTIzNTAiLz48ZyBmaWxsPSIjZjNlZmZmIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg3LjUgNC42KSBzY2FsZSguMDQ5KSB0cmFuc2xhdGUoLTY4IDApIj48cGF0aCBkPSJNMjk1IDE1MEw5NDAgMTMwQzk4NSAxMzAgMTAxNyAxNjUgMTAxNyAyMTBDMTAxNyAyNzUgOTYwIDM1MCA4ODAgMzUxTDE2NSAzNzdDMTM1IDM3NyAxMjAgMzU1IDEyMCAzMjVDMTIwIDI4MyAyMDAgMTUyIDI5NSAxNTBaIi8+PHBhdGggZD0iTTU0MCA0NjBMNzM1IDQ1MkM3NTcgNDUyIDc2OCA0NzAgNzY4IDQ5N0M3NjggNTQ1IDczNSA1ODAgNjkwIDYwMkM2NTAgNjIwIDYxMiA2NDAgNjEwIDcwMEw2MDMgODcwQzYwMCA5MzUgNTQ1IDk5MCA0ODAgOTkwQzQyNSA5OTAgMzg4IDk0NSAzOTAgODg1TDQxMCA2MTBDNDEyIDUzMCA0NzAgNDYyIDU0MCA0NjBaIi8+PC9nPjwvc3ZnPg==">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Nunito:wght@400;600;700&family=Inter:wght@500&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #1b1638;
@@ -39,10 +39,11 @@
   .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
 
   /* Logo mark */
-  .wordmark { position: relative; display: inline-flex; align-items: baseline; white-space: nowrap; }
-  .wordmark { line-height: 1; filter: drop-shadow(0 0 0.1em rgba(124,92,255,0.75)); }
-  .wordmark .t { height: 1.18em; width: 1.23em; margin: 0 -0.26em -0.235em 0; flex: none; fill: #fff; filter: drop-shadow(0 0 0.09em rgba(124,92,255,0.9)); }
-  .wordmark .name { letter-spacing: 0.012em; color: transparent; background: linear-gradient(90deg, #dccdfb, #fff 75%); -webkit-background-clip: text; background-clip: text; }
+  .wordmark { position: relative; display: block; width: 126px; --g: 0.35; }
+  .wordmark svg { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 0 calc(var(--g) * 7px) rgba(96,72,235,0.75)); }
+  .wordmark .t { position: absolute; top: 0; left: 0; filter: drop-shadow(0 0 calc(var(--g) * 4px) #5f45e6) drop-shadow(0 0 calc(var(--g) * 13px) rgba(104,78,255,0.8)); }
+  .hero h1 { margin: 0 0 28px; line-height: 1; }
+  .hero .wordmark { width: min(100%, 440px); --g: 1; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
   /* Nav */
@@ -54,13 +55,6 @@
 
   /* Hero */
   .hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: center; padding: 40px 0 70px; }
-  .hero h1 {
-    font-family: "Quicksand", sans-serif; font-weight: 700;
-    line-height: 1; margin: 0;
-    font-size: 1em; color: #fff;
-  }
-  .lockup { display: inline-block; text-align: left; font-size: clamp(3.2rem, 8vw, 5.6rem); line-height: 1; margin-bottom: 28px; }
-  .tagline { margin: 0.6em 0 0; white-space: nowrap; font-family: "Quicksand", sans-serif; font-weight: 700; line-height: 1.3; letter-spacing: 0.32em; color: #a596f5; font-size: 0.18em; padding-left: 5.65em; }
   .hero p.lead { color: var(--muted); font-size: 1.1rem; max-width: 480px; margin: 0 0 30px; }
   .btn {
     display: inline-block; text-decoration: none; font-weight: 700;
@@ -120,7 +114,7 @@
   @media (max-width: 820px) {
     .hero, .about, .game { grid-template-columns: 1fr; }
     .hero { text-align: center; padding-top: 10px; }
-    .lockup { font-size: min(18vw, 5.6rem); }
+    .hero .wordmark { margin: 0 auto; }
     .hero p.lead { margin-left: auto; margin-right: auto; }
     .mascot { order: -1; max-width: 460px; margin: 0 auto; }
     .links { gap: 16px; font-size: .95rem; }
@@ -133,16 +127,25 @@
 
 <svg width="0" height="0" style="position:absolute">
   <defs>
-    <symbol id="t-mark" viewBox="120 130 897 860">
-      <path d="M295 150L940 130C985 130 1017 165 1017 210C1017 275 960 350 880 351L165 377C135 377 120 355 120 325C120 283 200 152 295 150Z"/>
-      <path d="M540 460L735 452C757 452 768 470 768 497C768 545 735 580 690 602C650 620 612 640 610 700L603 870C600 935 545 990 480 990C425 990 388 945 390 885L410 610C412 530 470 462 540 460Z"/>
-    </symbol>
+    <linearGradient id="wm-g" gradientUnits="userSpaceOnUse" x1="436" x2="1200" y1="0" y2="0"><stop stop-color="#e0cffa"/><stop offset="1" stop-color="#f6f3fe"/></linearGradient>
+    <g id="wm-t" fill="#fdfcff">
+      <path d="M91 187C78 186 69 175 69 161C69 140 94 104 120 87C135 78 148 73 172 72L495 56C530 58 543 88 526 121C514 143 491 165 465 169C455 170 443 171 430 171L94 187Z"/>
+      <path d="M277 229C309 226 346 225 365 224C382 223 387 223 392 228C399 235 400 250 394 265C390 276 384 283 374 292C367 297 360 300 349 305C335 312 325 324 321 339C318 350 317 365 314 389L312 411C311 428 306 445 296 460C283 478 261 488 241 484C226 481 211 465 207 448C203 436 204 424 206 408L213 333L217 293C224 261 248 235 277 229Z"/>
+    </g>
+    <g id="wm-n" fill="url(#wm-g)">
+      <rect x="579" y="215" width="43" height="181" rx="13"/><rect x="662" y="215" width="43" height="249" rx="13"/><rect x="1017" y="215" width="43" height="181" rx="13"/><rect x="1104" y="138" width="43" height="258" rx="13"/><rect x="1540" y="215" width="43" height="181" rx="13"/>
+      <g fill="none" stroke="url(#wm-g)" stroke-width="40"><circle cx="529" cy="306" r="73"/><circle cx="755" cy="306" r="73"/><circle cx="965" cy="306" r="73"/><circle cx="1196" cy="306" r="73"/><circle cx="1411" cy="306" r="73"/></g>
+      <path d="M1570 290C1570 240 1595 213 1636 213C1682 213 1710 243 1710 292V383A13 13 0 0 1 1697 396H1680A13 13 0 0 1 1667 383V294C1667 266 1652 251 1626 251C1600 251 1583 267 1583 296V330H1560Z"/>
+    </g>
+    <g id="wm-d" fill="#a9a2da" font-family="Inter, sans-serif" font-weight="500" font-size="63">
+      <text x="426" y="543" textLength="272">DREAM</text><circle cx="770" cy="521" r="9"/><text x="839" y="543" textLength="359">DEVELOP</text><circle cx="1267" cy="521" r="9"/><text x="1335" y="543" textLength="193">PLAY</text>
+    </g>
   </defs>
 </svg>
 
 <div class="wrap">
   <nav>
-    <a class="brand" href="#"><span class="wordmark"><svg class="t" aria-hidden="true"><use href="#t-mark"/></svg><span class="name" aria-hidden="true">apabon</span><span class="sr">Tapabon</span></span></a>
+    <a class="brand" href="#"><span class="wordmark"><svg class="t" viewBox="68 55 1643 431" aria-hidden="true"><use href="#wm-t"/></svg><svg viewBox="68 55 1643 431" aria-hidden="true"><use href="#wm-n"/></svg><span class="sr">Tapabon</span></span></a>
     <div class="links">
       <a href="#games">Games</a>
       <a href="#about">About</a>
@@ -152,10 +155,8 @@
 
   <header class="hero">
     <div>
-      <div class="lockup">
-        <h1><span class="wordmark"><svg class="t" aria-hidden="true"><use href="#t-mark"/></svg><span class="name" aria-hidden="true">apabon</span><span class="sr">Tapabon</span></span></h1>
-        <div class="tagline">DREAM · DEVELOP · PLAY</div>
-      </div>
+      <h1><span class="wordmark"><svg class="t" viewBox="68 55 1643 490" aria-hidden="true"><use href="#wm-t"/></svg><svg viewBox="68 55 1643 490" aria-hidden="true"><use href="#wm-n"/><use href="#wm-d"/></svg><span class="sr">Tapabon</span></span></h1>
+      <div class="sr">Dream, Develop, Play</div>
       <p class="lead">An indie game studio led by a little dreamer from a futuristic world, always exploring new possibilities in games.</p>
       <a class="btn" href="#games">Our games</a>
       <a class="btn ghost" href="mailto:tapabon.studio@gmail.com">Say hello</a>
@@ -209,7 +210,7 @@
 
 <footer id="contact">
   <div class="wrap row">
-    <a class="brand" href="#" style="font-size:1.15rem"><span class="wordmark"><svg class="t" aria-hidden="true"><use href="#t-mark"/></svg><span class="name" aria-hidden="true">apabon</span><span class="sr">Tapabon</span></span></a>
+    <a class="brand" href="#"><span class="wordmark" style="width:104px"><svg class="t" viewBox="68 55 1643 431" aria-hidden="true"><use href="#wm-t"/></svg><svg viewBox="68 55 1643 431" aria-hidden="true"><use href="#wm-n"/></svg><span class="sr">Tapabon</span></span></a>
     <div>Contact: <a href="mailto:tapabon.studio@gmail.com">tapabon.studio@gmail.com</a></div>
     <div>© 2026 Tapabon · <a href="skyroll/privacy/">Skyroll Privacy Policy</a></div>
   </div>
