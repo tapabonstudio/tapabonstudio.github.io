@@ -89,10 +89,8 @@
   .game { display: grid; grid-template-columns: 220px 1fr; gap: 28px; align-items: center; }
   .game-art {
     aspect-ratio: 1; border-radius: 24px;
-    background: radial-gradient(circle at 50% 40%, #fff 0%, #d9d0ff 18%, #8f7cf0 45%, #3a2f6b 100%);
-    display: grid; place-items: center;
-    box-shadow: 0 0 40px rgba(143,124,240,0.45), inset 0 0 30px rgba(255,255,255,0.15);
-    font-family: "Quicksand", sans-serif; font-weight: 700; font-size: 2rem; color: #1b1638;
+    display: block; width: 100%; height: auto; object-fit: cover;
+    box-shadow: 0 0 40px rgba(143,124,240,0.45);
   }
   .game h3 { font-family: "Quicksand", sans-serif; font-size: 1.8rem; margin: 0 0 6px; color: #fff; }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 18px; }
@@ -163,10 +161,10 @@
     <div class="label">Games</div>
     <h2>Play with us</h2>
     <div class="panel game">
-      <div class="game-art">Skyroll</div>
+      <img class="game-art" src="assets/skyroll-thumbnail.png" alt="Skyroll – Hold, Roll, Fly" width="512" height="512">
       <div>
         <h3>Skyroll</h3>
-        <p style="color:var(--muted);margin:0">Our first game, made with Unity for Android.</p>
+        <p style="color:var(--muted);margin:0">Skyroll is a relaxing one-touch arcade game about speed, air and perfect landings.</p>
         <div class="chips"><span class="chip">Android</span><span class="chip">Free to play</span><span class="chip">Ages 13+</span></div>
         <a class="small" href="skyroll/privacy/">Privacy Policy</a>
         <a class="small" href="mailto:tapabon.studio@gmail.com?subject=Skyroll%20support">Support</a>
